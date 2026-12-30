@@ -18,7 +18,10 @@ jobs:
           cp node_modules/three/build/three.min.js www/
           sed 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' index.html > www/index.html
       - run: npx cap add android
-      - run: |
+      - run: |      - run: |
+          mkdir -p assets
+          cp logo.png assets/logo.png
+          npx @capacitor/assets@3.0.5 generate --android --iconBackgroundColor '#000000' --splashBackgroundColor '#000000'
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.VIBRATE" />\n    <application#' $M
           sed -i 's#<activity#<activity android:screenOrientation="portrait"#' $M
